@@ -1,0 +1,217 @@
+{
+  "scope": "4-DOF digital twin, obstacle-aware planning, exact rigid-body dynamics and model-based control",
+  "robot": {
+    "base_height_m": 0.18,
+    "link_lengths_m": [
+      0.42,
+      0.34,
+      0.22
+    ],
+    "link_masses_kg": [
+      3.2,
+      2.3,
+      1.1
+    ],
+    "joint_lower_rad": [
+      -3.141592653589793,
+      -1.2217304763960306,
+      -2.181661564992912,
+      -1.9198621771937625
+    ],
+    "joint_upper_rad": [
+      3.141592653589793,
+      1.7453292519943295,
+      2.181661564992912,
+      1.9198621771937625
+    ],
+    "torque_limits_nm": [
+      82.0,
+      76.0,
+      54.0,
+      26.0
+    ],
+    "link_radius_m": 0.035,
+    "viscous_friction_nm_s_rad": [
+      0.55,
+      0.42,
+      0.28,
+      0.16
+    ],
+    "coulomb_friction_nm": [
+      0.45,
+      0.36,
+      0.22,
+      0.12
+    ]
+  },
+  "obstacles": [
+    {
+      "name": "central_fixture",
+      "center_m": [
+        0.48,
+        -0.18,
+        0.54
+      ],
+      "radius_m": 0.115
+    },
+    {
+      "name": "upper_fixture",
+      "center_m": [
+        0.12,
+        0.42,
+        0.7
+      ],
+      "radius_m": 0.095
+    }
+  ],
+  "planning": {
+    "rrt_waypoints": 3,
+    "reference_minimum_clearance_m": 0.13380940674156086,
+    "start_position_m": [
+      0.62,
+      0.18,
+      0.46
+    ],
+    "goal_position_m": [
+      0.34,
+      -0.54,
+      0.61
+    ],
+    "duration_s": 10.0,
+    "samples": 10001
+  },
+  "benchmark": {
+    "controllers": [
+      "PD + gravity",
+      "PID + gravity",
+      "Computed torque"
+    ],
+    "seeds": [
+      11,
+      29,
+      47
+    ],
+    "scenarios": [
+      {
+        "name": "nominal",
+        "actual_payload_kg": 0.5,
+        "disturbance_nm": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "disturbance_start_s": 0.0,
+        "disturbance_end_s": 0.0,
+        "mass_scale": 1.0,
+        "description": "Matched payload with no external disturbance."
+      },
+      {
+        "name": "heavy_payload",
+        "actual_payload_kg": 2.0,
+        "disturbance_nm": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "disturbance_start_s": 0.0,
+        "disturbance_end_s": 0.0,
+        "mass_scale": 1.0,
+        "description": "Four-times payload with a controller model fixed at 0.5 kg."
+      },
+      {
+        "name": "torque_disturbance",
+        "actual_payload_kg": 0.5,
+        "disturbance_nm": [
+          8.0,
+          -10.0,
+          7.0,
+          -4.0
+        ],
+        "disturbance_start_s": 4.0,
+        "disturbance_end_s": 4.7,
+        "mass_scale": 1.0,
+        "description": "A 0.7-second multi-joint torque impulse."
+      },
+      {
+        "name": "combined_stress",
+        "actual_payload_kg": 2.0,
+        "disturbance_nm": [
+          10.0,
+          -13.0,
+          9.0,
+          -5.0
+        ],
+        "disturbance_start_s": 4.0,
+        "disturbance_end_s": 4.9,
+        "mass_scale": 1.12,
+        "description": "Heavy payload, inertia mismatch and a stronger disturbance."
+      }
+    ],
+    "total_runs": 36,
+    "overall_success_rate": 0.8333333333333334,
+    "total_collision_events": 0,
+    "mean_final_error_mm": {
+      "PD + gravity": 56.25770326025435,
+      "PID + gravity": 16.758688496349027,
+      "Computed torque": 4.92979664484733
+    },
+    "success_counts": {
+      "PD + gravity": "6/12",
+      "PID + gravity": "12/12",
+      "Computed torque": "12/12"
+    },
+    "total_joint_limit_contact_percent": 0.0,
+    "computed_torque_gains": {
+      "natural_frequency_rad_s": 20.0,
+      "damping_ratio": 1.0,
+      "integral_time_s": 2.0
+    },
+    "pd_pid_gains_nm_per_rad": {
+      "kp": [
+        110.0,
+        120.0,
+        90.0,
+        55.0
+      ],
+      "kd": [
+        28.0,
+        30.0,
+        21.0,
+        13.0
+      ],
+      "pid_integral_time_s": 2.0
+    }
+  },
+  "computed_torque_gain_sensitivity": [
+    {
+      "natural_frequency_rad_s": 10.0,
+      "final_cartesian_error_mm": 47.479331600751884,
+      "cartesian_tracking_rmse_mm": 69.37174815925464,
+      "peak_absolute_torque_nm": 28.248692599023475,
+      "success": true
+    },
+    {
+      "natural_frequency_rad_s": 15.0,
+      "final_cartesian_error_mm": 12.253374893804983,
+      "cartesian_tracking_rmse_mm": 28.182358815915325,
+      "peak_absolute_torque_nm": 28.78793078358671,
+      "success": true
+    },
+    {
+      "natural_frequency_rad_s": 20.0,
+      "final_cartesian_error_mm": 6.834934789125498,
+      "cartesian_tracking_rmse_mm": 15.451036202492494,
+      "peak_absolute_torque_nm": 29.1909377340271,
+      "success": true
+    },
+    {
+      "natural_frequency_rad_s": 30.0,
+      "final_cartesian_error_mm": 2.992722236980102,
+      "cartesian_tracking_rmse_mm": 6.770446797873205,
+      "peak_absolute_torque_nm": 31.08530224397134,
+      "success": true
+    }
+  ]
+}
