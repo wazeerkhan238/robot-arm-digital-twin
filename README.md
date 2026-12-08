@@ -68,3 +68,7 @@ streamlit run app.py
 - Simulation only; nothing was tested on a physical robot
 - Link masses, inertias and friction values are assumed, not identified from real hardware
 - Obstacles are spheres and the path is planned once (no re-planning during motion)
+
+## Copyright
+
+© Wazeer Ahmed Khan. All rights reserved. See [LICENSE](LICENSE).
